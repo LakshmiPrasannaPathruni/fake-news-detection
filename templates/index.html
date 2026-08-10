@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📰 AI-Powered Fake News Detection System</h1>
+
+        <p class="description">
+            Paste a news article below and let the trained Random Forest machine learning model
+            classify whether it is likely to be genuine or misleading.
+        </p>
+          <img
+           src="{{ url_for('static', filename='images/fake_news.png') }}"
+           alt="Fake News Detection"
+           class="banner-image">
+
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                id="news"
+                name="news"
+                rows="10"
+                maxlength="10000"
+                placeholder="Paste your news article here..."
+                required>{{ request.form.get('news', '') }}</textarea>
+
+            <div class="counter">
+                <span id="charCount">0</span> / 10000 Characters
+            </div>
+
+            <br>
+
+            <div class="button-group">
+            <button type="submit">Predict</button>
+            <button type="button" onclick="clearForm()">Clear</button>
+        </div>
+
+        </form>
+
+        {% if prediction_text %}
+
+        <div class="result-card {{ result_class }}">
+            <h2>Prediction Result</h2>
+            <pre>{{ prediction_text }}</pre>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+        
+    const textarea = document.getElementById("news");
+    const counter = document.getElementById("charCount");
+
+    function updateCounter() {
+        counter.textContent = textarea.value.length;
+    }
+
+    function clearForm() {
+        textarea.value = "";
+        updateCounter();
+
+        // Hide the prediction result
+        const result = document.querySelector(".result-card");
+        if (result) {
+            result.style.display = "none";
+        }
+
+        textarea.focus();
+    }
+
+    updateCounter();
+
+    textarea.addEventListener("input", updateCounter);
+    
+    </script>
+
+</body>
+
+</html>
