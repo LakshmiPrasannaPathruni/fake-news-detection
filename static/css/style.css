@@ -123,3 +123,119 @@ button:hover{
 .button-group button{
     min-width:140px;
 }
+/* ============================= */
+/* Mobile Responsive Design */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 18px;
+        margin: 10px 0;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .description {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .banner-image {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        margin: 15px auto 20px;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 220px;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .counter {
+        font-size: 13px;
+    }
+
+    .button-group {
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .button-group button {
+        min-width: 0;
+        width: 50%;
+        padding: 12px 15px;
+        font-size: 16px;
+    }
+
+    .result-card {
+        margin-top: 20px;
+        padding: 15px;
+    }
+
+    .result-card h2 {
+        font-size: 22px;
+    }
+
+    .result-card pre {
+        font-size: 14px;
+    }
+}
+
+
+/* ============================= */
+/* Small Mobile Phones */
+/* ============================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px 14px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .banner-image {
+        max-width: 280px;
+        margin: 12px auto 18px;
+    }
+
+    textarea {
+        min-height: 200px;
+    }
+
+    .button-group {
+        gap: 10px;
+    }
+
+    .button-group button {
+        font-size: 15px;
+        padding: 11px 10px;
+    }
+}
